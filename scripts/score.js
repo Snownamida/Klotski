@@ -21,6 +21,16 @@ function get_records(recall) {
       records = JSON.parse(response);
       recall();
     },
+    error: () => {
+      const tbody = document.querySelector("#ranking tbody");
+      tbody.innerHTML = "";
+      const tr = document.createElement("tr");
+      const td = document.createElement("td");
+      td.colSpan = 5;
+      td.textContent = "排行榜暂时不可用 / Score board unavailable";
+      tr.appendChild(td);
+      tbody.appendChild(tr);
+    },
   });
 }
 
@@ -40,7 +50,7 @@ function show_records(sort = "time") {
 
       for (let value of tr_content) {
         let td = document.createElement("td");
-        td.innerHTML = value;
+        td.textContent = value;
         tr.appendChild(td);
       }
       i++;
@@ -73,17 +83,12 @@ function sort_records(records, sort) {
 }
 
 function timestamp_to_date(timestamp) {
-  const date = new Date(timestamp); // 参数需要毫秒数，所以这里将秒数乘于 1000
-  Y = date.getFullYear() + "-";
-  M =
-    (date.getMonth() + 1 < 10
-      ? "0" + (date.getMonth() + 1)
-      : date.getMonth() + 1) + "-";
-  D = date.getDate() + " ";
-  h = date.getHours() + ":";
-  m = date.getMinutes() + ":";
-  s = date.getSeconds();
-  return Y + M + D + h + m + s;
+  const date = new Date(timestamp);
+  const pad = n => String(n).padStart(2, "0");
+  return (
+    `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())} ` +
+    `${pad(date.getHours())}:${pad(date.getMinutes())}:${pad(date.getSeconds())}`
+  );
 }
 
 get_records(show_records);
