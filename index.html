@@ -31,7 +31,41 @@
     <!-- End Google Tag Manager -->
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Namida的华容道</title>
+    <title>华容道在线 — 经典滑块解谜游戏 Klotski</title>
+    <meta
+      name="description"
+      content="免费在线玩华容道（Klotski）：经典三国滑块解谜游戏。移动关羽、张飞等武将，帮助曹操从华容道逃脱。支持手机触屏，含横刀立马、指挥若定等多种经典布局，记录步数与用时。"
+    />
+    <link rel="canonical" href="https://snownamida.github.io/Klotski/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="华容道在线 — 经典滑块解谜游戏 Klotski" />
+    <meta
+      property="og:description"
+      content="免费在线玩华容道：移动武将方块，帮助曹操逃出华容道。支持手机触屏，多种经典布局。"
+    />
+    <meta property="og:url" content="https://snownamida.github.io/Klotski/" />
+    <meta
+      property="og:image"
+      content="https://snownamida.github.io/Klotski/images/screenshot.png"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "VideoGame",
+        "name": "华容道在线 Klotski",
+        "alternateName": "Huarong Dao",
+        "description": "经典三国滑块解谜游戏华容道的网页版，移动武将方块帮助曹操逃脱。",
+        "url": "https://snownamida.github.io/Klotski/",
+        "image": "https://snownamida.github.io/Klotski/images/screenshot.png",
+        "genre": "Puzzle",
+        "gamePlatform": "Web Browser",
+        "playMode": "SinglePlayer",
+        "inLanguage": "zh-Hans",
+        "author": { "@type": "Person", "name": "Snownamida" },
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CNY" }
+      }
+    </script>
     <link rel="stylesheet" href="styles/style.css" />
     <link rel="icon" href="images/曹操.svg" />
   </head>
@@ -47,33 +81,49 @@
     ></noscript>
     <!-- End Google Tag Manager (noscript) -->
     <canvas id="背景"></canvas>
-    <h1>Namida的华容道</h1>
+    <h1>华容道 · Klotski</h1>
     <p class="time">
       游戏时间：<span id="clock">0.00</span> s 移动步数：<span id="step"
         >0</span
       >
       步
     </p>
+    <p class="best">本关最佳：<span id="best">暂无记录</span></p>
     <div id="game"></div>
+    <div class="controls">
+      <button id="undo" type="button">↩ 撤销</button>
+      <button id="restart" type="button">⟳ 重新开始</button>
+    </div>
     <div class="box">
       <p>
-        Le but du jeu est de déplacer
-        <img
-          class="icon"
-          src="images/曹操.svg"
-          alt="曹操 (le carreau le plus grand)"
-        />
-        vers le bas du centre.
+        目标：将
+        <img class="icon" src="images/曹操.svg" alt="曹操（最大的方块）" />
+        移动到棋盘底部中央，让曹操逃出华容道。
       </p>
       <p>
-        Voici la
+        卡关了？看看这份
         <a href="https://zhuanlan.zhihu.com/p/26647063" target="_blank"
-          >réponse</a
+          >解法攻略</a
         >
-        si vous êtes coincé
       </p>
-      <p class="关卡"><span>横刀立马</span> | <span>横竖皆将</span></p>
+      <p class="关卡">
+        <span>横刀立马</span> | <span>横竖皆将</span> | <span>指挥若定</span> |
+        <span>兵分三路</span>
+      </p>
     </div>
+    <section class="box intro">
+      <h2>什么是华容道？</h2>
+      <p>
+        华容道是中国经典的滑块类益智游戏，取材于三国故事「曹操败走华容道」。棋盘为
+        4×5 格，上面摆放着曹操（2×2）、五虎上将（2×1 或
+        1×2）和四个小兵（1×1）。
+      </p>
+      <h2>玩法规则</h2>
+      <p>
+        用鼠标或手指拖动方块，方块只能滑入空格、不能跳过其他方块。想办法腾出通道，把曹操移动到底部中央的出口即可获胜。步数越少、用时越短，成绩越好。「横刀立马」是最著名的布局，最少需要
+        81 步。
+      </p>
+    </section>
     <table id="ranking" class="box">
       <caption>
         排行榜
@@ -95,9 +145,18 @@
       </tbody>
     </table>
     <p class="foot">
-      Cette application est écrite par
-      <a href="https://github.com/Snownamida">Jixiang</a> à l'aide de la
-      bibliothèque <a href="https://pixijs.com/" target="_blank">PIXI</a>.
+      由 <a href="https://github.com/Snownamida">Snownamida</a> 基于
+      <a href="https://pixijs.com/" target="_blank">PixiJS</a> 开发 ·
+      <a
+        href="https://github.com/Snownamida/Klotski"
+        target="_blank"
+        rel="noopener"
+        >源代码</a
+      >
+      ·
+      <a href="https://ko-fi.com/snownamida" target="_blank" rel="noopener"
+        >☕ 请我喝咖啡</a
+      >
     </p>
     <script src="scripts/pixi.js"></script>
     <script src="scripts/game.js"></script>
