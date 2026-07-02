@@ -2,7 +2,7 @@
 
 > 经典三国滑块解谜游戏的网页版 —— 帮助曹操逃出华容道！
 
-**🎮 在线试玩：<https://snownamida.github.io/Klotski/>**
+**🎮 在线试玩：<https://klotski.snownamida.top/>**
 
 ![游戏截图](images/screenshot.png)
 
@@ -55,7 +55,7 @@ images/             角色 SVG 素材
 
 **Klotski (Huarong Dao)** is a classic Chinese sliding-block puzzle. Slide the blocks to free Cao Cao (the 2×2 block) through the exit at the bottom center of the 4×5 board.
 
-**Play online:** <https://snownamida.github.io/Klotski/> — works on mobile (touch) and desktop. Features 4 classic layouts, move counter & timer, undo, restart, local best score and an online leaderboard. Vanilla HTML/CSS/JS with PixiJS, no build step: just serve the folder with any static server.
+**Play online:** <https://klotski.snownamida.top/> — works on mobile (touch) and desktop. Features 4 classic layouts, move counter & timer, undo, restart, local best score and an online leaderboard. Vanilla HTML/CSS/JS with PixiJS, no build step: just serve the folder with any static server.
 
 ## 许可 License
 
