@@ -28,17 +28,6 @@ npx wrangler deploy
 L'URL du Worker (`klotski-worker.<sous-domaine>.workers.dev`) est déjà référencée
 par le frontend (`scripts/score.js`).
 
-## Migration des anciennes données
-
-L'ancien endpoint Apps Script refuse l'accès anonyme (403). Exporter les données
-depuis un compte autorisé (ouvrir l'URL `…/exec?fun=get_records` dans le
-navigateur connecté, ou la Google Sheet source), puis :
-
-```bash
-node migrate.mjs                                      # génère seed.sql
-npx wrangler d1 execute klotski-scores --remote --file=seed.sql
-```
-
 ## Tests
 
 ```bash
