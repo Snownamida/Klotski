@@ -1,84 +1,77 @@
-let url =
-  "https://script.google.com/macros/s/AKfycbwvUkbD3iT6RODq0hg1ZddMhCaWoMP9eZJnE0f6CqY9C2Wc_9aw-4_rXJlfcQYTgzeEJA/exec";
+// Classement — backend Cloudflare Worker + D1 (remplace l'ancien Google Apps Script).
+// Les fonctions globales (add_record / get_records / show_records) gardent la
+// même signature : game.js et le HTML n'ont pas besoin de changer.
+const API = "https://klotski-worker.snownamida.workers.dev/api/scores";
 
 let records = null;
 
+// Soumet un record, puis rafraîchit le classement.
 function add_record(name, time, step, 关卡) {
-  $.ajax({
-    url: url,
-    data: { fun: "add_record", name: name, time: time, step: step, 关卡: 关卡 },
-    success: response => {
-      get_records(show_records);
-    },
-  });
+  fetch(API, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ name, time, step, level: 关卡 }),
+  })
+    .catch(() => {})
+    .finally(() => get_records(show_records));
 }
 
+// Charge tous les records puis appelle recall().
 function get_records(recall) {
-  $.ajax({
-    url: url,
-    data: { fun: "get_records" },
-    success: response => {
-      records = JSON.parse(response);
+  fetch(API)
+    .then(res => {
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      return res.json();
+    })
+    .then(data => {
+      records = data;
       recall();
-    },
-    error: () => {
+    })
+    .catch(() => {
       const tbody = document.querySelector("#ranking tbody");
-      tbody.innerHTML = "";
-      const tr = document.createElement("tr");
-      const td = document.createElement("td");
-      td.colSpan = 5;
-      td.textContent = "排行榜暂时不可用 / Score board unavailable";
-      tr.appendChild(td);
-      tbody.appendChild(tr);
-    },
-  });
+      tbody.innerHTML =
+        '<tr><td colspan="5">排行榜暂时不可用 / Score board unavailable</td></tr>';
+    });
 }
 
 function show_records(sort = "time") {
   if (!records) return -1;
   sort_records(records, sort);
   const tbody = document.querySelector("#ranking tbody");
-  $("#ranking tr:not(:first)").remove();
+  tbody.innerHTML = "";
   let i = 1;
-  for (let record of records) {
-    if (record[4] === 关卡) {
-      let tr = document.createElement("tr");
-      tbody.appendChild(tr);
-
-      let tr_content = [i].concat(record.slice(0, 3));
-      tr_content.push(timestamp_to_date(record[3]));
-
-      for (let value of tr_content) {
-        let td = document.createElement("td");
-        td.textContent = value;
-        tr.appendChild(td);
-      }
-      i++;
+  for (const record of records) {
+    if (record.level !== 关卡) continue;
+    const tr = document.createElement("tr");
+    const cells = [
+      i,
+      record.name,
+      Number(record.time).toFixed(2),
+      record.step,
+      timestamp_to_date(record.date),
+    ];
+    for (const value of cells) {
+      const td = document.createElement("td");
+      td.textContent = value;
+      tr.appendChild(td);
     }
+    tbody.appendChild(tr);
+    i++;
+  }
+  if (i === 1) {
+    tbody.innerHTML = '<tr><td colspan="5">本关暂无记录 / No records yet</td></tr>';
   }
 }
 
 function sort_records(records, sort) {
   if (sort === "name") {
-    records.sort((a, b) => {
-      const [name1, name2] = [a[0], b[0]];
-      if (name1 > name2) return 1;
-      if (name2 > name1) return -1;
-      return 0;
-    });
+    records.sort((a, b) => String(a.name).localeCompare(String(b.name)));
   } else if (sort === "time") {
-    records.sort((a, b) => a[1] - b[1]);
+    records.sort((a, b) => a.time - b.time);
   } else if (sort === "step") {
-    records.sort((a, b) => a[2] - b[2]);
+    records.sort((a, b) => a.step - b.step);
   } else if (sort === "date") {
-    records.sort((a, b) => b[3] - a[3]);
-  } else if (sort === "关卡") {
-    records.sort((a, b) => {
-      const [关卡1, 关卡2] = [a[4], b[4]];
-      if (关卡1 > 关卡2) return 1;
-      if (关卡2 > 关卡1) return -1;
-      return 0;
-    });
+    records.sort((a, b) => b.date - a.date);
   }
 }
 
